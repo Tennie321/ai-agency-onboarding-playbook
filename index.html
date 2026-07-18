@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agency Onboarding & Implementation Playbook | AI Revenue Toolkit</title>
+    <meta name="description" content="The complete 5-module system for AI automation agencies to onboard clients in 30 days, deliver rapid time-to-value, and lock in long-term retainers.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a1a; color: #e0e0f0; line-height: 1.6; overflow-x: hidden; }
+        
+        /* Animated gradient background */
+        .bg-gradient {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 25%, #0a1a3e 50%, #1a0a2e 75%, #0a0a1a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -2;
+        }
+        @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        
+        .grid-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* Hero */
+        .hero { text-align: center; padding: 100px 0 60px; }
+        .hero-badge {
+            display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3);
+            padding: 8px 20px; border-radius: 50px; font-size: 14px; color: #a5b4fc; margin-bottom: 30px;
+        }
+        .hero h1 {
+            font-size: 3rem; font-weight: 800; margin-bottom: 20px; line-height: 1.2;
+            background: linear-gradient(135deg, #818cf8, #c084fc, #f9a8d4);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p { font-size: 1.2rem; color: #a0a0c0; max-width: 700px; margin: 0 auto 40px; }
+        .hero-stats { display: flex; justify-content: center; gap: 40px; margin-bottom: 40px; flex-wrap: wrap; }
+        .hero-stat { text-align: center; }
+        .hero-stat .num { font-size: 2rem; font-weight: 700; color: #818cf8; }
+        .hero-stat .label { font-size: 0.9rem; color: #7070a0; }
+        .cta-btn {
+            display: inline-block; padding: 16px 48px; border-radius: 12px; font-size: 1.1rem;
+            font-weight: 600; text-decoration: none; cursor: pointer;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white; border: none; transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+        }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(99,102,241,0.6); }
+        .cta-secondary {
+            display: inline-block; padding: 16px 48px; border-radius: 12px; font-size: 1.1rem;
+            font-weight: 600; text-decoration: none; cursor: pointer; margin-left: 16px;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15);
+            color: #c0c0e0; transition: all 0.2s;
+        }
+        .cta-secondary:hover { background: rgba(255,255,255,0.1); }
+
+        /* Section common */
+        section { padding: 80px 0; }
+        .section-title { font-size: 2rem; text-align: center; margin-bottom: 16px; background: linear-gradient(135deg, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .section-sub { text-align: center; color: #8080b0; margin-bottom: 50px; font-size: 1.1rem; }
+
+        /* Modules */
+        .modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .module-card {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px; padding: 30px; transition: all 0.3s;
+        }
+        .module-card:hover { transform: translateY(-4px); border-color: rgba(99,102,241,0.3); box-shadow: 0 8px 30px rgba(99,102,241,0.15); }
+        .module-num {
+            font-size: 0.85rem; font-weight: 700; color: #818cf8; text-transform: uppercase;
+            letter-spacing: 1.5px; margin-bottom: 12px;
+        }
+        .module-card h3 { font-size: 1.2rem; margin-bottom: 10px; color: #e0e0f0; }
+        .module-card p { font-size: 0.9rem; color: #8080b0; }
+        .module-card ul { margin-top: 12px; list-style: none; }
+        .module-card ul li { font-size: 0.85rem; color: #9090c0; padding: 4px 0; }
+        .module-card ul li::before { content: "→ "; color: #818cf8; }
+
+        /* What's Inside */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+        .feature-item {
+            background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px; padding: 20px; display: flex; align-items: flex-start; gap: 12px;
+        }
+        .feature-icon { color: #818cf8; font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+        .feature-item span { font-size: 0.9rem; color: #a0a0c0; }
+
+        /* Pricing */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
+        .pricing-card {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px; padding: 40px; text-align: center; transition: all 0.3s;
+        }
+        .pricing-card.featured {
+            background: rgba(99,102,241,0.08); border-color: rgba(99,102,241,0.3);
+            transform: scale(1.05); position: relative;
+        }
+        .pricing-card.featured::before {
+            content: "BEST VALUE"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white;
+            padding: 4px 20px; border-radius: 50px; font-size: 0.75rem; font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .pricing-card .price { font-size: 3rem; font-weight: 800; color: #e0e0f0; margin: 20px 0; }
+        .pricing-card .price span { font-size: 1rem; color: #8080b0; }
+        .pricing-card .old-price { font-size: 1.2rem; color: #606090; text-decoration: line-through; }
+        .pricing-card .savings { font-size: 0.85rem; color: #34d399; margin-top: 4px; }
+        .pricing-card ul { list-style: none; margin: 20px 0; text-align: left; }
+        .pricing-card ul li { padding: 6px 0; font-size: 0.9rem; color: #a0a0c0; }
+        .pricing-card ul li::before { content: "✓ "; color: #34d399; font-weight: 700; }
+
+        /* FAQ */
+        .faq-list { max-width: 700px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid rgba(255,255,255,0.06); padding: 20px 0; }
+        .faq-item h4 { font-size: 1.05rem; color: #d0d0f0; margin-bottom: 8px; cursor: pointer; }
+        .faq-item h4:hover { color: #a5b4fc; }
+        .faq-item p { font-size: 0.9rem; color: #8080b0; }
+
+        /* Email capture */
+        .email-section { text-align: center; background: rgba(99,102,241,0.05); border-radius: 24px; padding: 60px 40px; margin: 40px 0; border: 1px solid rgba(99,102,241,0.15); }
+        .email-section h2 { font-size: 1.8rem; margin-bottom: 12px; color: #e0e0f0; }
+        .email-section p { color: #8080b0; margin-bottom: 30px; }
+        .email-form { display: flex; max-width: 500px; margin: 0 auto; gap: 12px; }
+        .email-form input {
+            flex: 1; padding: 14px 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05); color: white; font-size: 1rem; outline: none;
+        }
+        .email-form input:focus { border-color: #6366f1; }
+        .email-form button {
+            padding: 14px 28px; border-radius: 10px; border: none;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white;
+            font-weight: 600; cursor: pointer; font-size: 1rem;
+        }
+
+        /* Footer */
+        footer { text-align: center; padding: 40px 0; color: #505080; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.04); }
+        footer a { color: #6366f1; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero-stats { gap: 20px; }
+            .pricing-card.featured { transform: none; }
+            .email-form { flex-direction: column; }
+            .cta-secondary { margin-left: 0; margin-top: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Hero -->
+    <div class="container">
+        <div class="hero">
+            <div class="hero-badge">📋 AI Agency Operations Series</div>
+            <h1>Client Onboarding & Implementation Playbook</h1>
+            <p>The complete 5-module system to onboard clients in 30 days, deliver rapid time-to-value, and convert project work into long-term retainers.</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">5</div><div class="label">Comprehensive Modules</div></div>
+                <div class="hero-stat"><div class="num">30+</div><div class="label">Templates & Checklists</div></div>
+                <div class="hero-stat"><div class="num">8</div><div class="label">Industry Quick Wins</div></div>
+                <div class="hero-stat"><div class="num">24</div><div class="label">Email Templates</div></div>
+            </div>
+            <a href="#" class="cta-btn">Get the Playbook — $19</a>
+            <a href="#" class="cta-secondary">Bundle: All Products — $37</a>
+        </div>
+    </div>
+
+    <!-- Modules -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Your 5-Module Onboarding System</h2>
+            <p class="section-sub">A step-by-step framework from signed contract to long-term retainer</p>
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-num">Module 01</div>
+                    <h3>First 30 Days — Rapid Time-to-Value</h3>
+                    <p>Daily sprint plan that delivers a working automation by Day 14. Quick win selection matrix for 8 industries.</p>
+                    <ul>
+                        <li>30-day sprint model with daily deliverables</li>
+                        <li>Quick win identification per industry</li>
+                        <li>14-day demo strategy</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <div class="module-num">Module 02</div>
+                    <h3>Deep Discovery & Scoping</h3>
+                    <p>Structured interview framework, process documentation, and scope categorization system.</p>
+                    <ul>
+                        <li>3-part discovery interview format</li>
+                        <li>YAML process documentation template</li>
+                        <li>Scope creep prevention system</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <div class="module-num">Module 03</div>
+                    <h3>Systems Architecture & Setup</h3>
+                    <p>Tech stack decisions, environment management, and production-grade error handling.</p>
+                    <ul>
+                        <li>8-layer tech stack decision framework</li>
+                        <li>3-environment deployment rule</li>
+                        <li>Error handling standards (5 components)</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <div class="module-num">Module 04</div>
+                    <h3>Templates & Communication</h3>
+                    <p>Every client-facing template you need: from welcome email to go-live handoff document.</p>
+                    <ul>
+                        <li>Weekly status report template</li>
+                        <li>Go-live handoff document</li>
+                        <li>Client training session structure</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <div class="module-num">Module 05</div>
+                    <h3>Retainer Expansion Strategy</h3>
+                    <p>Convert project clients into long-term retainers. Expansion triggers, QBR structure, and churn prevention.</p>
+                    <ul>
+                        <li>4-tier retainer structure ($1.5k–$10k/mo)</li>
+                        <li>8 expansion play triggers</li>
+                        <li>Account health scorecard</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <div class="module-num">📎 Appendices</div>
+                    <h3>Bonus: Complete Toolkits</h3>
+                    <p>Everything ready to use: checklists, email templates, integration patterns, and ROI calculator.</p>
+                    <ul>
+                        <li>Complete onboarding checklist (Phase 1-4)</li>
+                        <li>7 email templates (ready to send)</li>
+                        <li>4 common integration patterns</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What's Inside -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Everything Included</h2>
+            <p class="section-sub">30+ assets ready to use with every client</p>
+            <div class="features-grid">
+                <div class="feature-item"><span class="feature-icon">📋</span><span>Complete onboarding checklist (4 phases, 28 items)</span></div>
+                <div class="feature-item"><span class="feature-icon">📧</span><span>7 ready-to-send email templates</span></div>
+                <div class="feature-item"><span class="feature-icon">🎯</span><span>Quick win selection matrix for 8 industries</span></div>
+                <div class="feature-item"><span class="feature-icon">🔍</span><span>Discovery interview framework with 12 questions</span></div>
+                <div class="feature-item"><span class="feature-icon">📐</span><span>Scope categorization: 3 tiers with pricing bands</span></div>
+                <div class="feature-item"><span class="feature-icon">🏗️</span><span>Tech stack decision framework (8 platform layers)</span></div>
+                <div class="feature-item"><span class="feature-icon">⚠️</span><span>Error handling standards & rollback procedures</span></div>
+                <div class="feature-item"><span class="feature-icon">📊</span><span>Demo day checklist & training session structure</span></div>
+                <div class="feature-item"><span class="feature-icon">🔄</span><span>The "Second Win" strategy to prove indispensability</span></div>
+                <div class="feature-item"><span class="feature-icon">💰</span><span>4-tier retainer structure ($1.5k–$10k+/month)</span></div>
+                <div class="feature-item"><span class="feature-icon">🚀</span><span>8 expansion play triggers to grow accounts</span></div>
+                <div class="feature-item"><span class="feature-icon">📈</span><span>Account health scorecard to prevent churn</span></div>
+                <div class="feature-item"><span class="feature-icon">🏁</span><span>Go-live handoff document template</span></div>
+                <div class="feature-item"><span class="feature-icon">📞</span><span>QBR agenda & impact report structure</span></div>
+                <div class="feature-item"><span class="feature-icon">🛡️</span><span>Scope creep prevention system</span></div>
+                <div class="feature-item"><span class="feature-icon">📤</span><span>Exit-ready protocol (actually increases retention)</span></div>
+                <div class="feature-item"><span class="feature-icon">🔗</span><span>4 common integration patterns (diagrams)</span></div>
+                <div class="feature-item"><span class="feature-icon">💰</span><span>ROI calculator template for every proposal</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Invest in Your Agency's Onboarding</h2>
+            <p class="section-sub">Choose the option that fits your growth stage</p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Playbook Only</h3>
+                    <div class="price">$19 <span>one-time</span></div>
+                    <ul>
+                        <li>Complete 5-module guide</li>
+                        <li>All templates & checklists</li>
+                        <li>Email templates</li>
+                        <li>PDF/Markdown format</li>
+                        <li>Lifetime updates</li>
+                    </ul>
+                    <a href="#" class="cta-btn">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>AI Revenue Toolkit Bundle</h3>
+                    <div class="old-price">$58</div>
+                    <div class="price">$37 <span>one-time</span></div>
+                    <div class="savings">Save $21 (36% off)</div>
+                    <ul>
+                        <li>This Onboarding Playbook</li>
+                        <li>Cold Email Swipe File (200+ templates)</li>
+                        <li>AI Prompt Engineering Pack</li>
+                        <li>Client Acquisition System</li>
+                        <li>Agency Financial Model</li>
+                        <li>All future products</li>
+                    </ul>
+                    <a href="#" class="cta-btn">Get the Bundle</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Agency License</h3>
+                    <div class="price">$97 <span>one-time</span></div>
+                    <ul>
+                        <li>Everything in Playbook Only</li>
+                        <li>White-label rights</li>
+                        <li>Use with unlimited clients</li>
+                        <li>Editable source files</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <a href="#" class="cta-btn">Get Agency License</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h4>Who is this playbook for?</h4>
+                    <p>AI automation agencies, solo consultants, freelancers transitioning to agency, and any service provider who implements automation for clients. If you onboard clients and want to do it faster, better, and more profitably — this is for you.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What format is it in?</h4>
+                    <p>Comprehensive Markdown document (10,000+ words) with 30+ templates, checklists, and frameworks. You can read it in any Markdown viewer, convert to PDF, or import into Notion/Docs.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How is this different from a generic SOP?</h4>
+                    <p>This isn't a generic SOP — it's a strategic playbook with proven frameworks, templates you can customize per client, and a complete system from signed contract to long-term retainer. Every module includes tactical steps, real examples, and ready-to-use assets.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I use this with my existing clients?</h4>
+                    <p>Absolutely! The playbook is designed for your current clients and future ones. Use the templates immediately to improve your existing onboarding process.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do you offer refunds?</h4>
+                    <p>Yes — 30-day money-back guarantee. If this playbook doesn't improve your client onboarding process, we'll refund 100%.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email capture -->
+    <div class="container">
+        <div class="email-section">
+            <h2>Get a Free Sample: Module 1 Excerpt</h2>
+            <p>Enter your email and we'll send you the complete "First 30 Days" module plus the quick win selection matrix.</p>
+            <div class="email-form">
+                <input type="email" placeholder="your@email.com">
+                <button>Send Me the Sample</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 <a href="https://tennie321.github.io/ai-revenue-toolkit/">AI Revenue Toolkit</a> — Part of the AI Automation Product Suite</p>
+        </div>
+    </footer>
+</body>
+</html>
